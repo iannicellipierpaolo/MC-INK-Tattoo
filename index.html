@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta
+            name="description"
+            content="MC INK — Mario Capalbo, tattoo artist a Corigliano, Calabria. Realismo, fine line e progetti custom."
+        >
+        <meta name="theme-color" content="#10100f">
+        <title>MC INK — Mario Capalbo · Tattoo artist</title>
+
+        <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+        <link rel="alternate icon" href="assets/icons/favicon.ico">
+        <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/main.js" defer></script>
+    </head>
+
+    <body>
+        <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+        <header class="site-header" id="header">
+            <a class="brand" href="#home" aria-label="MC INK — Torna all’inizio">
+                <img
+                    src="assets/images/logo-avorio.png"
+                    alt="MC INK"
+                    width="1200"
+                    height="289"
+                >
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-controls="navigazione"
+                aria-expanded="false"
+                aria-label="Apri il menu"
+            >
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="site-nav" id="navigazione" aria-label="Navigazione principale">
+                <a class="nav-link" href="#lavori" data-section="lavori">Lavori</a>
+                <a class="nav-link" href="#stili" data-section="stili">Stili</a>
+                <a class="nav-link" href="#artista" data-section="artista">Artista</a>
+                <a class="nav-link" href="#contatti" data-section="contatti">Contatti</a>
+                <a class="nav-link nav-link--contact" href="#contatti">
+                    Parliamone
+                    <svg class="diagonal-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M 5 19 L 19 5 M 5 5 H 19 V 19"></path>
+                    </svg>
+                </a>
+            </nav>
+        </header>
+
+        <main id="contenuto">
+            <section class="hero" id="home" aria-labelledby="hero-title">
+                <h1 class="visually-hidden" id="hero-title">MC INK — Mario Capalbo</h1>
+
+                <!-- Le due composizioni approvate rimangono immagini uniche. -->
+                <picture class="hero-art">
+                    <source
+                        media="(max-width: 700px)"
+                        srcset="assets/images/hero-mobile.webp"
+                        width="941"
+                        height="1672"
+                    >
+                    <img
+                        src="assets/images/hero-desktop.webp"
+                        alt="MC INK: schiena tatuata in bianco e nero, illustrazioni rosse e lettering su carta avorio."
+                        width="1672"
+                        height="941"
+                        fetchpriority="high"
+                    >
+                </picture>
+
+                <div class="hero-copy">
+                    <p>Mario Capalbo<br>Tattoo artist · Corigliano</p>
+                    <a class="text-link" href="#lavori">
+                        Scopri i lavori
+                        <svg class="diagonal-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M 5 19 L 19 5 M 5 5 H 19 V 19"></path>
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+            <section class="works section-dark" id="lavori" aria-labelledby="works-title">
+                <svg
+                    class="works-ink"
+                    viewBox="0 0 1600 850"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    data-ink
+                >
+                    <path
+                        d="M 265 630 C 135 660 365 445 645 385 C 930 325 1285 120 1450 140 C 1620 162 1360 345 1220 398"
+                        pathLength="1"
+                    ></path>
+                </svg>
+
+                <div class="works-layout">
+                    <h2 class="section-title" id="works-title" data-reveal>Lavori.</h2>
+
+                    <div class="works-gallery">
+                        <div
+                            class="works-track"
+                            id="works-track"
+                            role="region"
+                            aria-roledescription="carosello"
+                            aria-label="Lavori di Mario Capalbo"
+                            tabindex="0"
+                        >
+                            <figure
+                                class="work-slide"
+                                role="group"
+                                aria-roledescription="diapositiva"
+                                aria-label="1 di 2 — Realismo, Apollo"
+                                data-style="Realismo"
+                            >
+                                <img
+                                    src="assets/images/lavoro-01-apollo.webp"
+                                    alt="Ritratto di Apollo tatuato sul braccio, con dettagli di alloro, in bianco e nero."
+                                    width="1254"
+                                    height="1254"
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable="false"
+                                >
+                            </figure>
+
+                            <figure
+                                class="work-slide"
+                                role="group"
+                                aria-roledescription="diapositiva"
+                                aria-label="2 di 2 — Realismo, serpente"
+                                data-style="Realismo"
+                            >
+                                <img
+                                    src="assets/images/lavoro-02-serpente.webp"
+                                    alt="Tatuaggio realistico di un serpente avvolto tra foglie di alloro sulla spalla."
+                                    width="1254"
+                                    height="1254"
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable="false"
+                                >
+                            </figure>
+                        </div>
+
+                        <div class="work-controls" aria-label="Controlli della galleria">
+                            <button
+                                class="arrow-button"
+                                id="work-previous"
+                                type="button"
+                                aria-label="Mostra il lavoro precedente"
+                                aria-controls="works-track"
+                                disabled
+                            >
+                                <svg viewBox="0 0 48 32" fill="none" aria-hidden="true">
+                                    <path d="M 44 16 H 4 M 17 3 L 4 16 L 17 29"></path>
+                                </svg>
+                            </button>
+
+                            <p class="work-style" id="work-style">Realismo</p>
+
+                            <div
+                                class="work-progress"
+                                id="work-progress"
+                                role="progressbar"
+                                aria-label="Posizione nella galleria"
+                                aria-valuemin="1"
+                                aria-valuemax="2"
+                                aria-valuenow="1"
+                            >
+                                <span></span>
+                            </div>
+
+                            <button
+                                class="arrow-button"
+                                id="work-next"
+                                type="button"
+                                aria-label="Mostra il lavoro successivo"
+                                aria-controls="works-track"
+                            >
+                                <svg viewBox="0 0 48 32" fill="none" aria-hidden="true">
+                                    <path d="M 4 16 H 44 M 31 3 L 44 16 L 31 29"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <p class="visually-hidden" id="work-announcement" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <svg
+                    class="works-ink-detail"
+                    viewBox="0 0 260 110"
+                    fill="none"
+                    aria-hidden="true"
+                    data-ink
+                >
+                    <path d="M 10 100 C 65 62 145 35 250 9" pathLength="1"></path>
+                </svg>
+            </section>
+
+            <section class="styles paper" id="stili" aria-labelledby="styles-title">
+                <h2 class="section-title" id="styles-title" data-reveal>Stili.</h2>
+
+                <!-- I titoli e le decorazioni sono già incorporati nei tre manifesti. -->
+                <div class="styles-grid" tabindex="0" aria-label="Realismo, Fine line e Custom">
+                    <figure class="style-poster" data-reveal>
+                        <img
+                            src="assets/images/stile-realismo.webp"
+                            alt="Realismo — Ritratto e tatuaggio scultoreo in bianco e nero con segni rossi su carta avorio."
+                            width="1122"
+                            height="1402"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <figcaption class="visually-hidden">Realismo</figcaption>
+                    </figure>
+
+                    <figure class="style-poster" data-reveal>
+                        <img
+                            src="assets/images/stile-fine-line.webp"
+                            alt="Fine line — Un giglio tatuato sull’avambraccio, su fondo rosso con disegni botanici avorio."
+                            width="1122"
+                            height="1402"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <figcaption class="visually-hidden">Fine line</figcaption>
+                    </figure>
+
+                    <figure class="style-poster" data-reveal>
+                        <img
+                            src="assets/images/stile-custom.webp"
+                            alt="Custom — Mani tatuate disegnano una rondine su carta, con un segno rosso sul fondo nero."
+                            width="1122"
+                            height="1402"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <figcaption class="visually-hidden">Custom</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="artist paper" id="artista" aria-labelledby="artist-title">
+                <div class="artist-content">
+                    <div class="dragon-motion" aria-hidden="true">
+                        <img
+                            class="artist-dragon"
+                            src="assets/images/drago-rosso.png"
+                            alt=""
+                            width="1536"
+                            height="1024"
+                            loading="lazy"
+                            decoding="async"
+                            data-dragon
+                        >
+                    </div>
+
+                    <div class="artist-layout">
+                        <figure class="studio" data-reveal>
+                            <img
+                                src="assets/images/artista-studio.webp"
+                                alt="Dentro lo studio: mani guantate al lavoro su un tatuaggio di drago."
+                                width="1586"
+                                height="992"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption>Dentro lo studio</figcaption>
+                        </figure>
+
+                        <div class="artist-copy" data-reveal>
+                            <h2 id="artist-title">Mario<br>Capalbo.</h2>
+                            <p>Dall’idea al disegno. Dal disegno alla pelle.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact" id="contatti" aria-labelledby="contact-title">
+                    <h2 id="contact-title">Parliamone.</h2>
+                    <!-- Nessun href finché non è disponibile un recapito approvato. -->
+                    <a
+                        class="contact-button"
+                        data-contact="primary"
+                        role="link"
+                        aria-disabled="true"
+                    >
+                        Scrivici
+                        <svg class="diagonal-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M 5 19 L 19 5 M 5 5 H 19 V 19"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <footer class="site-footer">
+                    <p>MC INK · Corigliano, Calabria</p>
+                    <a data-contact="instagram" role="link" aria-disabled="true">Instagram</a>
+                </footer>
+            </section>
+        </main>
+    </body>
+</html>

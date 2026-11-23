@@ -1,0 +1,3 @@
+TTF originali: Liberation Sans Regular e Bold.
+WOFF: conversione locale rinominata MC Kit Sans; coperta dalla stessa licenza SIL OFL inclusa in LICENZA.txt.
+I tracciati dei loghi sono realizzati a partire dal font TTF incluso.
