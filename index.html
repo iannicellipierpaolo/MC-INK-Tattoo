@@ -250,62 +250,91 @@
                 </div>
             </section>
 
-            <section class="artist paper" id="artista" aria-labelledby="artist-title">
-                <div class="artist-content">
-                    <div class="dragon-motion" aria-hidden="true">
-                        <img
-                            class="artist-dragon"
-                            src="assets/images/drago-rosso.png"
-                            alt=""
-                            width="1536"
-                            height="1024"
-                            loading="lazy"
-                            decoding="async"
-                            data-dragon
-                        >
-                    </div>
+            <section
+                    class="artist paper"
+                    id="artista"
+                    aria-labelledby="artist-title"
+                    >
+                    <div class="artist-content">
+                        <div class="artist-layout">
+                            <figure class="studio">
+                                <div class="dragon-motion" aria-hidden="true">
+                                    <img
+                                        class="artist-dragon"
+                                        src="assets/images/drago-rosso.png"
+                                        alt=""
+                                        width="1536"
+                                        height="1024"
+                                        loading="lazy"
+                                        decoding="async"
+                                        data-dragon
+                                    >
+                                </div>
 
-                    <div class="artist-layout">
-                        <figure class="studio" data-reveal>
-                            <img
-                                src="assets/images/artista-studio.webp"
-                                alt="Dentro lo studio: mani guantate al lavoro su un tatuaggio di drago."
-                                width="1586"
-                                height="992"
-                                loading="lazy"
-                                decoding="async"
-                            >
-                            <figcaption>Dentro lo studio</figcaption>
-                        </figure>
+                                <img
+                                    class="studio-photo"
+                                    src="assets/images/artista-studio.webp"
+                                    alt="Dentro lo studio: mani guantate al lavoro su un tatuaggio."
+                                    width="1586"
+                                    height="992"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
 
-                        <div class="artist-copy" data-reveal>
-                            <h2 id="artist-title">Mario<br>Capalbo.</h2>
-                            <p>Dall’idea al disegno. Dal disegno alla pelle.</p>
+                                <figcaption>Dentro lo studio</figcaption>
+                            </figure>
+
+                            <div class="artist-copy">
+                                <h2 id="artist-title">
+                                    Mario<br>Capalbo.
+                                </h2>
+
+                                <p>
+                                    Dall’idea al disegno.
+                                    Dal disegno alla pelle.
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="contact" id="contatti" aria-labelledby="contact-title">
-                    <h2 id="contact-title">Parliamone.</h2>
-                    <!-- Nessun href finché non è disponibile un recapito approvato. -->
-                    <a
-                        class="contact-button"
-                        data-contact="primary"
-                        role="link"
-                        aria-disabled="true"
+                    <div
+                        class="contact"
+                        id="contatti"
+                        aria-labelledby="contact-title"
                     >
-                        Scrivici
-                        <svg class="diagonal-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M 5 19 L 19 5 M 5 5 H 19 V 19"></path>
-                        </svg>
-                    </a>
-                </div>
+                        <h2 id="contact-title">Parliamone.</h2>
 
-                <footer class="site-footer">
-                    <p>MC INK · Corigliano, Calabria</p>
-                    <a data-contact="instagram" role="link" aria-disabled="true">Instagram</a>
-                </footer>
-            </section>
+                        <a
+                            class="contact-button"
+                            data-contact="primary"
+                            role="link"
+                            aria-disabled="true"
+                        >
+                            Scrivici
+
+                            <svg
+                                class="diagonal-arrow"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path d="M 5 19 L 19 5 M 5 5 H 19 V 19"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <footer class="site-footer">
+                        <p>MC INK · Corigliano, Calabria</p>
+
+                        <a
+                            data-contact="instagram"
+                            role="link"
+                            aria-disabled="true"
+                        >
+                            Instagram
+                        </a>
+                    </footer>
+                </section>
+
         </main>
     </body>
 </html>

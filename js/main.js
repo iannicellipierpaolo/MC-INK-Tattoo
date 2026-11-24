@@ -292,11 +292,6 @@ function initializeReveals() {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 entry.target.classList.add("is-visible");
-
-                if (entry.target.classList.contains("artist-content")) {
-                    entry.target.querySelector("[data-dragon]").classList.add("is-visible");
-                }
-
                 observer.unobserve(entry.target);
             }
         });
@@ -317,14 +312,10 @@ function initializeReveals() {
         });
     });
 
-    document.querySelector("[data-dragon]").classList.add("dragon-ready");
-    observer.observe(document.querySelector(".artist-content"));
 }
 
 function initializeScrollState() {
     const hero = document.getElementById("home");
-    const artist = document.getElementById("artista");
-    const dragon = document.querySelector(".dragon-motion");
     let scheduled = false;
 
     function update() {
@@ -353,17 +344,6 @@ function initializeScrollState() {
                 link.removeAttribute("aria-current");
             }
         });
-
-        if (!motionPreference.matches && !mobileNavigation.matches) {
-            const rect = artist.getBoundingClientRect();
-
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                const amount = Math.max(-16, Math.min(16, (window.innerHeight * 0.5 - rect.top) * 0.025));
-                dragon.style.setProperty("--dragon-offset", `${Math.round(amount)}px`);
-            }
-        } else {
-            dragon.style.removeProperty("--dragon-offset");
-        }
 
         scheduled = false;
     }
