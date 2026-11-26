@@ -3,18 +3,13 @@
 /*
  * CONFIGURAZIONE
  * I contatti restano vuoti finché non vengono forniti recapiti reali.
- * La terza foto si aggiunge compilando thirdWork.image e thirdWork.alt.
+ * Le foto di Lavori si aggiungono nel contenitore #works-track in index.html.
  * Tutti i percorsi sono relativi a index.html.
  */
 const siteConfig = {
     contacts: {
         primary: "",
         instagram: ""
-    },
-    thirdWork: {
-        image: "",
-        alt: "",
-        label: "Realismo"
     }
 };
 
@@ -28,12 +23,10 @@ const sectionIds = ["home", "lavori", "stili", "artista", "contatti"];
 const sections = sectionIds.map((id) => document.getElementById(id));
 
 function initializeContacts() {
-    document.querySelectorAll("[data-contact]").forEach((link) => {
-        const destination = siteConfig.contacts[link.dataset.contact]?.trim();
+    document.querySelectorAll("[data-contact]").forEach((contact) => {
+        const destination = siteConfig.contacts[contact.dataset.contact]?.trim();
 
         if (!destination) {
-            link.removeAttribute("href");
-            link.setAttribute("aria-disabled", "true");
             return;
         }
 
@@ -42,8 +35,12 @@ function initializeContacts() {
             return;
         }
 
-        link.href = destination;
-        link.removeAttribute("aria-disabled");
+        if (contact.matches("button")) {
+            contact.addEventListener("click", () => window.location.assign(destination));
+        } else {
+            contact.href = destination;
+            contact.removeAttribute("aria-disabled");
+        }
     });
 }
 
@@ -114,52 +111,28 @@ function initializeNavigation() {
     mobileNavigation.addEventListener("change", () => setMenu(false));
 }
 
-function initializeWorks() {
-    const track = document.getElementById("works-track");
-    const previous = document.getElementById("work-previous");
-    const next = document.getElementById("work-next");
-    const style = document.getElementById("work-style");
-    const progress = document.getElementById("work-progress");
-    const announcement = document.getElementById("work-announcement");
-    const third = siteConfig.thirdWork;
-
-    if (third.image.trim() && third.alt.trim()) {
-        const slide = document.createElement("figure");
-        const image = document.createElement("img");
-
-        slide.className = "work-slide";
-        slide.dataset.style = third.label || "Realismo";
-        slide.setAttribute("role", "group");
-        slide.setAttribute("aria-roledescription", "diapositiva");
-        image.src = third.image;
-        image.alt = third.alt;
-        image.width = 1254;
-        image.height = 1254;
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.draggable = false;
-        slide.append(image);
-        track.append(slide);
-    }
-
-    const slides = [...track.querySelectorAll(".work-slide")];
+function initializeCarousel(trackId, controlsPrefix, slideSelector, { mouseDrag = false } = {}) {
+    const track = document.getElementById(trackId);
+    const previous = document.getElementById(`${controlsPrefix}-previous`);
+    const next = document.getElementById(`${controlsPrefix}-next`);
+    const announcement = document.getElementById(`${controlsPrefix}-announcement`);
+    const slides = [...track.querySelectorAll(slideSelector)];
     let current = 0;
     let scrollFrame = 0;
     let drag = null;
 
-    slides.forEach((slide, index) => {
-        const description = slide.querySelector("img").alt;
-        slide.setAttribute("aria-label", `${index + 1} di ${slides.length} — ${description}`);
-    });
+    function slidePosition(index) {
+        const maxScroll = track.scrollWidth - track.clientWidth;
 
-    progress.setAttribute("aria-valuemax", String(slides.length));
+        return Math.min(slides[index].offsetLeft, maxScroll);
+    }
 
     function nearestIndex() {
         let nearest = 0;
         let distance = Infinity;
 
         slides.forEach((slide, index) => {
-            const candidate = Math.abs(track.scrollLeft - slide.offsetLeft);
+            const candidate = Math.abs(track.scrollLeft - slidePosition(index));
 
             if (candidate < distance) {
                 nearest = index;
@@ -171,16 +144,17 @@ function initializeWorks() {
     }
 
     function updateControls(announce = false) {
-        const changed = current !== nearestIndex();
-        current = nearestIndex();
-        previous.disabled = current === 0;
-        next.disabled = current === slides.length - 1;
-        style.textContent = slides[current].dataset.style;
-        progress.setAttribute("aria-valuenow", String(current + 1));
-        progress.querySelector("span").style.transform = `scaleX(${(current + 1) / slides.length})`;
+        const index = nearestIndex();
+        const changed = current !== index;
+        const scrollable = track.scrollWidth > track.clientWidth;
+
+        current = index;
+        previous.disabled = !scrollable || current === 0;
+        next.disabled = !scrollable || current === slides.length - 1;
 
         if (announce && changed) {
-            announcement.textContent = `Lavoro ${current + 1} di ${slides.length}. ${style.textContent}.`;
+            const description = slides[current].querySelector("img").alt;
+            announcement.textContent = `${current + 1} di ${slides.length}. ${description}`;
         }
     }
 
@@ -188,7 +162,7 @@ function initializeWorks() {
         const boundedIndex = Math.max(0, Math.min(slides.length - 1, index));
 
         track.scrollTo({
-            left: slides[boundedIndex].offsetLeft,
+            left: slidePosition(boundedIndex),
             behavior: motionPreference.matches ? "instant" : "smooth"
         });
     }
@@ -223,7 +197,7 @@ function initializeWorks() {
 
     // Il touch usa lo scorrimento nativo; il mouse può trascinare le immagini.
     track.addEventListener("pointerdown", (event) => {
-        if (event.pointerType !== "mouse" || event.button !== 0) {
+        if (!mouseDrag || event.pointerType !== "mouse" || event.button !== 0) {
             return;
         }
 
@@ -274,13 +248,18 @@ function initializeWorks() {
     track.addEventListener("pointercancel", endDrag);
     track.addEventListener("lostpointercapture", endDrag);
 
-    const resizeObserver = new ResizeObserver(() => {
-        track.scrollTo({ left: slides[current].offsetLeft, behavior: "instant" });
+    function updateLayout() {
+        const scrollable = track.scrollWidth > track.clientWidth;
+
+        track.tabIndex = scrollable ? 0 : -1;
+        track.scrollTo({ left: slidePosition(current), behavior: "instant" });
         updateControls();
-    });
+    }
+
+    const resizeObserver = new ResizeObserver(updateLayout);
 
     resizeObserver.observe(track);
-    updateControls();
+    updateLayout();
 }
 
 function initializeReveals() {
@@ -315,7 +294,6 @@ function initializeReveals() {
 }
 
 function initializeScrollState() {
-    const hero = document.getElementById("home");
     let scheduled = false;
 
     function update() {
@@ -334,8 +312,6 @@ function initializeScrollState() {
         if (atBottom && window.scrollY > 0) {
             activeSection = window.location.hash === "#artista" ? "artista" : "contatti";
         }
-
-        header.classList.toggle("is-scrolled", hero.getBoundingClientRect().bottom <= headerHeight + 2);
 
         navLinks.forEach((link) => {
             if (link.dataset.section === activeSection) {
@@ -364,6 +340,7 @@ function initializeScrollState() {
 
 initializeContacts();
 initializeNavigation();
-initializeWorks();
+initializeCarousel("works-track", "work", ".work-slide", { mouseDrag: true });
+initializeCarousel("styles-track", "style", ".style-poster");
 initializeReveals();
 initializeScrollState();

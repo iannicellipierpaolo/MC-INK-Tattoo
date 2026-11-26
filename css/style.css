@@ -168,10 +168,6 @@ h2 {
     content: "";
 }
 
-.site-header.is-scrolled {
-    background: var(--black);
-}
-
 .brand {
     display: block;
     flex: 0 0 auto;
@@ -197,10 +193,6 @@ h2 {
     line-height: 1.2;
     letter-spacing: -0.035em;
     transition: color 160ms ease;
-}
-
-.is-scrolled .nav-link {
-    font-weight: 700;
 }
 
 .nav-link--contact {
@@ -371,13 +363,22 @@ main {
     user-select: none;
 }
 
-.work-controls {
-    display: grid;
-    grid-template-columns: 48px auto minmax(30px, 1fr) 48px;
+.work-controls,
+.style-controls {
+    display: flex;
     align-items: center;
-    gap: clamp(18px, 2.3vw, 42px);
-    width: var(--slide-width);
+    justify-content: space-between;
     margin-top: 18px;
+}
+
+.work-controls {
+    width: var(--slide-width);
+    color: var(--paper);
+}
+
+.style-controls {
+    display: none;
+    color: var(--black);
 }
 
 .arrow-button {
@@ -387,7 +388,7 @@ main {
     height: 44px;
     padding: 3px;
     background: transparent;
-    transition: color 160ms ease, opacity 160ms ease;
+    transition: color 160ms ease;
 }
 
 .arrow-button svg {
@@ -399,34 +400,24 @@ main {
     stroke-linejoin: miter;
 }
 
-.arrow-button:hover:not(:disabled),
-.arrow-button:focus-visible {
+.arrow-button:focus-visible,
+.arrow-button:active:not(:disabled) {
     color: var(--red);
+}
+
+.arrow-button:active:not(:disabled) {
+    transition: none;
+}
+
+@media (hover: hover) {
+    .arrow-button:hover:not(:disabled) {
+        color: var(--red);
+    }
 }
 
 .arrow-button:disabled {
     opacity: 0.35;
     cursor: default;
-}
-
-.work-style {
-    font-size: clamp(1rem, 1.3vw, 1.375rem);
-    letter-spacing: -0.04em;
-}
-
-.work-progress {
-    position: relative;
-    height: 1px;
-    background: rgb(245 241 235 / 72%);
-}
-
-.work-progress span {
-    position: absolute;
-    inset: -1px 0;
-    transform: scaleX(0.5);
-    transform-origin: left;
-    background: var(--red);
-    transition: transform 400ms var(--ease);
 }
 
 .works-ink {
@@ -456,7 +447,7 @@ main {
     pointer-events: none;
 }
 
-/* STILI — tre manifesti interi; su mobile scorrimento senza frecce. */
+/* STILI — tre manifesti affiancati, con carosello su mobile. */
 
 .styles {
     padding: 24px var(--gutter) 56px;
@@ -590,15 +581,13 @@ main {
     font-size: clamp(1.5rem, 2.15vw, 2.5rem);
     font-weight: 700;
     letter-spacing: -0.045em;
+    transition: color 160ms ease;
 }
 
-.contact-button[href] {
-    transition: background 160ms ease;
-}
-
-.contact-button[href]:hover,
-.contact-button[href]:focus-visible {
-    background: var(--ink);
+.contact-button:hover,
+.contact-button:focus-visible,
+.contact-button:active {
+    color: var(--black);
 }
 
 [aria-disabled="true"] {
@@ -669,10 +658,6 @@ main {
 }
 
 @media (max-width: 1100px) {
-    .work-controls {
-        gap: 18px;
-    }
-
     .artist-layout {
         grid-template-columns: 57% minmax(0, 1fr);
     }
@@ -761,8 +746,7 @@ main {
         pointer-events: auto;
     }
 
-    .nav-link,
-    .is-scrolled .nav-link {
+    .nav-link {
         padding-block: 13px;
         font-size: clamp(2rem, 7vw, 3rem);
         font-weight: 700;
@@ -872,9 +856,8 @@ main {
         height: var(--slide-height);
     }
 
-    .work-controls {
-        grid-template-columns: 44px auto minmax(25px, 1fr) 44px;
-        gap: 14px;
+    .work-controls,
+    .style-controls {
         margin-top: 12px;
     }
 
@@ -884,10 +867,6 @@ main {
 
     .arrow-button svg {
         width: 34px;
-    }
-
-    .work-style {
-        font-size: 1rem;
     }
 
     .works-ink {
@@ -912,14 +891,14 @@ main {
     }
 
     .styles {
-        padding: 44px 0 42px var(--gutter);
+        padding: 44px var(--gutter) 42px;
     }
 
     .styles-grid {
+        position: relative;
         display: flex;
         gap: 16px;
         margin-top: 28px;
-        padding-right: var(--gutter);
         overflow-x: auto;
         overscroll-behavior-x: contain;
         scroll-snap-type: x mandatory;
@@ -927,8 +906,12 @@ main {
     }
 
     .style-poster {
-        flex: 0 0 calc(100vw - 64px);
+        flex: 0 0 100%;
         scroll-snap-align: start;
+    }
+
+    .style-controls {
+        display: flex;
     }
 
     .studio figcaption {
